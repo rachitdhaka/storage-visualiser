@@ -1,0 +1,130 @@
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/InterVariable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  color-scheme: light;
+  /* --glass runs from 0 (clear) to 1 (tinted); the Appearance slider sets it. */
+  --glass: 0.5;
+  --window: rgb(255 255 255 / calc(0.84 + 0.16 * var(--glass)));
+  --sidebar: rgb(238 240 244 / calc(0.5 + 0.48 * var(--glass)));
+  --toolbar: rgb(255 255 255 / calc(0.5 + 0.42 * var(--glass)));
+  --popover: rgb(250 250 252 / calc(0.72 + 0.26 * var(--glass)));
+  --card: rgb(120 124 134 / 0.085);
+  --sheet-card: rgb(255 255 255 / 0.8);
+  --control: rgb(255 255 255 / calc(0.55 + 0.4 * var(--glass)));
+  --glass-edge: inset 0 0 0 0.5px rgb(0 0 0 / 0.13), inset 0 1px 0.5px rgb(255 255 255 / 0.95), 0 1px 5px rgb(0 0 0 / 0.09);
+  --line: rgb(0 0 0 / 0.08);
+  --text: #1d1d1f;
+  --text-2: #636368;
+  --button: rgb(120 124 134 / 0.17);
+  --button-hover: rgb(120 124 134 / 0.26);
+  --button-active: rgb(120 124 134 / 0.36);
+  --free: rgb(120 124 134 / 0.26);
+  --free-text: #1d1d1f;
+  --accent: #0068d9;
+  --backdrop: linear-gradient(140deg, #bcd3f5, #e8d6ef 55%, #f7d9c8);
+  --shadow: 0 20px 60px rgb(0 0 0 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.8);
+
+  --c-red: #ff3b3f;
+  --c-orange: #ff9230;
+  --c-yellow: #ffcc00;
+  --c-green: #34c759;
+  --c-cyan: #32ade6;
+  --c-teal: #00a99d;
+  --c-blue: #0a7aff;
+  --c-indigo: #5e5ce6;
+  --c-purple: #af52de;
+  --c-pink: #ff2d78;
+  --c-brown: #a2845e;
+  --c-gray: #7f7f84;
+  --c-gray-2: #a0a0a5;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --window: rgb(29 32 38 / calc(0.84 + 0.16 * var(--glass)));
+  --sidebar: rgb(38 42 50 / calc(0.5 + 0.48 * var(--glass)));
+  --toolbar: rgb(29 32 38 / calc(0.5 + 0.42 * var(--glass)));
+  --popover: rgb(44 48 56 / calc(0.76 + 0.22 * var(--glass)));
+  --card: rgb(255 255 255 / 0.058);
+  --sheet-card: rgb(255 255 255 / 0.07);
+  --control: rgb(255 255 255 / 0.1);
+  --glass-edge: inset 0 0 0 0.5px rgb(255 255 255 / 0.14), inset 0 1px 0.5px rgb(255 255 255 / 0.28), 0 1px 5px rgb(0 0 0 / 0.3);
+  --line: rgb(255 255 255 / 0.085);
+  --text: #f4f5f7;
+  --text-2: #a9afb8;
+  --button: rgb(255 255 255 / 0.14);
+  --button-hover: rgb(255 255 255 / 0.2);
+  --button-active: rgb(255 255 255 / 0.27);
+  --free: rgb(255 255 255 / 0.17);
+  --free-text: #f4f5f7;
+  --accent: #1f7ae8;
+  --backdrop: linear-gradient(140deg, #1b2f55, #43305c 55%, #5b3a3a);
+  --shadow: 0 20px 60px rgb(0 0 0 / 0.6), 0 0 0 0.5px rgb(255 255 255 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.16);
+
+  --c-red: #ff6961;
+  --c-orange: #ffb057;
+  --c-yellow: #ffd93b;
+  --c-green: #3ddc68;
+  --c-cyan: #5ac8f5;
+  --c-teal: #2fcfc0;
+  --c-blue: #409cff;
+  --c-indigo: #7d7aff;
+  --c-purple: #c57af0;
+  --c-pink: #ff5c93;
+  --c-brown: #b99a72;
+  --c-gray: #c3c8cf;
+  --c-gray-2: #949ba5;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { height: 100%; }
+
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--text);
+  font: 13px/1.35 'Inter Variable', system-ui, sans-serif;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+/* In a browser there is no desktop behind the window, so stand one in. */
+:root[data-preview] body { background: var(--backdrop) fixed; }
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: default; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 1px; }
+
+.card { background: var(--card); border-radius: 16px; }
+
+.btn {
+  flex: none;
+  border: 0;
+  border-radius: 99px;
+  padding: 5px 13px;
+  background: var(--button);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--button-hover); }
+.btn:active { background: var(--button-active); }
+.glass { background: var(--control); box-shadow: var(--glass-edge); }
+
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+
+.size { color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; }
+}

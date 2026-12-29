@@ -1,0 +1,21 @@
+[package]
+name = "storage-scanner"
+version = "0.1.0"
+edition = "2024"
+description = "Read-only disk usage scanner that sorts files into categories"
+
+[[bin]]
+name = "storage-scan"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true
